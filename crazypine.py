@@ -1,91 +1,90 @@
-#crazy pineapple simulator
+#wtf this is probably easier
 
-#non stud
-#3 hole cards dealt
-#pre flop->flop->discard hole card->turn->river->showdown
-#//@lukecernogorsky
+#modulo ftw
 
+import random
 
 deck = {}
+hands = {}
+board = {}
 decksize = 0
-"""def shuffledeck(decksize):
-    #default single deck
-    for x in decksize:
-        if decksize % 12
-"""
 
-#lame populator(s)
+def gendeck():
+    for i in range(1, 53):
+        if i / 13 <= 1:
+            addrank(i,'s')
+        elif 1 < i / 13 <= 2:
+            addrank(i,'h')
+        elif 2 < i / 13 <= 3:
+            addrank(i,'c')
+        elif 3 < i / 13 <= 4:
+            addrank(i,'d')
+        
 
-def addSpades():
-    decksize = 0
-    for i in range(len(deck), len(deck) + 13):
-        decksize += 1
-        if(i == 0):
-            deck[i] = 'As'
-        elif(i == 11):
-            deck[i] = 'Js'
-        elif(i == 12):
-            deck[i] = 'Qs'
-        elif(i == 13):
-            deck[i] = 'Ks'
-        else:
-            deck[i] = str(i) + 's'
+def addrank(val, suite):
+    # i % 13 == 1 -> ACE
+    # i % 13 == 11 -> JACK
+    # i % 13 == 12 -> QUEEN
+    # i % 13 == 0 -> KING 
+    # why am I shouting?
+    if val % 13 == 1:
+        deck[val] = 'A' + suite
+    elif val % 13 == 11:
+        deck[val] = 'J' + suite
+    elif val % 13 == 12:
+        deck[val] = 'Q' + suite
+    elif val % 13 == 0:
+        deck[val] = 'K' + suite
+    else:
+        deck[val] = str(val % 13) + suite
 
-def addHearts():
-    decksize = 0
-    for i in range(len(deck), len(deck) + 13):
-        decksize += 1
-        if(i == 0):
-            deck[i] = 'Ah'
-        elif(i == 11):
-            deck[i] = 'Jh'
-        elif(i == 12):
-            deck[i] = 'Qh'
-        elif(i == 13):
-            deck[i] = 'Kh'
-        else:
-            deck[i] = str(i) + 'h'
+def flop():
+    #random.sample(deck)
+    for i in range(0, 3):
+        while(True):
+            try:
+                x = random.randint(0,len(deck))
+                board[i] = deck[x]
+                del deck[x]
+                break
+            except ValueError:
+                pass
+        
+    print(board)
 
-def addClubs():
-    decksize = 0
-    for i in range(len(deck), len(deck) + 13):
-        decksize += 1
-        if(i == 0):
-            deck[i] = 'Ac'
-        elif(i == 11):
-            deck[i] = 'Jc'
-        elif(i == 12):
-            deck[i] = 'Qc'
-        elif(i == 13):
-            deck[i] = 'Kc'
-        else:
-            deck[i] = str(i) + 'c'
+def turn():
+    while(True):
+        try:
+            x = random.randint(0,len(deck))
+            board[3] = deck[x]
+            del deck[x]
+            break
+        except ValueError:
+            pass
+    print(board)
 
-def addDiamonds():
-    decksize = 0
-    for i in range(len(deck), len(deck) + 13):
-        decksize += 1
-        if(i == 0):
-            deck[i] = 'Ad'
-        elif(i == 11):
-            deck[i] = 'Jd'
-        elif(i == 12):
-            deck[i] = 'Qd'
-        elif(i == 13):
-            deck[i] = 'Kd'
-        else:
-            deck[i] = str(i) + 'd'                
+def river():
+    while(True):
+        try:
+            x = random.randint(0,len(deck))
+            board[4] = deck[x]
+            del deck[x]
+            break
+        except ValueError:
+            pass
+    print(board)
 
 def main():
-    addSpades()
-    addHearts()
-    addClubs()
-    addDiamonds()
-    print(deck[0])
-    print(deck[1])
-    print(len(deck))
+    gendeck()
+    print(" ---- ")
+    flop()
+    print(" ---- ")
+    turn()
+    print(" ---- ")
+    river()
 
 
 if __name__ == "__main__":
     main()
 
+#HA
